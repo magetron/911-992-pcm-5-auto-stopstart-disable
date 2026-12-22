@@ -1,0 +1,9 @@
+# never commit anything from a head unit
+*.jar
+*.sqlite
+out/
+build/
+StartStop992/
+firmware.txt
+failsafe.log
+__pycache__/
