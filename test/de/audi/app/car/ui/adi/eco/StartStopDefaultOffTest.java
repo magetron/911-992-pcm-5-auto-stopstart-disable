@@ -18,7 +18,7 @@ import de.audi.mib.system.power.IPowerService;
 import de.audi.mib.system.power.IPowerState;
 import de.audi.mib.system.state.ICarState;
 
-/** Desktop test of StartStopDefaultOff with simulated HMI services (run on a normal JVM). */
+/** Runs StartStopDefaultOff with fake HMI services. */
 public class StartStopDefaultOffTest {
 
     static int failures = 0;

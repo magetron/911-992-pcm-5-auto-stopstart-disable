@@ -1,9 +1,4 @@
-# never commit anything from a head unit
 *.jar
-*.sqlite
+!card/Mods/*/Post/patcher.jar
 out/
-build/
-StartStop992/
-firmware.txt
-failsafe.log
 __pycache__/

@@ -13,12 +13,7 @@ import de.audi.atip.log.LogChannel;
 import de.audi.atip.utils.generics.Consumer;
 import de.audi.atip.utils.reactive.observables.Subscription;
 
-/**
- * Desktop test of the PATCHED stock classes: builds the real
- * EfficiencyAssistComponentADI with simulated services, starts the eco service
- * through its real listener and checks that "off" is requested. Run with the
- * built StartStopDefaultOff992.jar ahead of lsd.jar on the classpath.
- */
+/** Runs the patched stock classes with fake services. Needs StartStopDefaultOff992.jar before lsd.jar on the classpath. */
 public class PatchedHmiTest {
     static int failures;
     static final List sent = new ArrayList();
@@ -44,7 +39,6 @@ public class PatchedHmiTest {
     static final Prop engine = new Prop(Boolean.FALSE);
     static final Prop power = new Prop(null);
 
-    /** Answers any interface call: known members get real behaviour, the rest another stub. */
     static Object stub(final Class type, final Object role) {
         if (type == void.class) return null;
         if (type == boolean.class) return Boolean.FALSE;

@@ -10,26 +10,14 @@ import de.audi.mib.system.ISysServices;
 import de.audi.mib.system.power.IPowerState;
 
 /**
- * 992-1-mod: asks for auto start/stop OFF once per ignition cycle.
+ * Turns auto start/stop off once per ignition cycle, using the same request as
+ * the A OFF button.
  *
- * Inputs (all read-only subscriptions):
- *  - power state, clamp 15 (ignition): arms on each off-to-on change
- *  - efficiency-assist start/stop value (DSI attribute 48): TRUE means the
- *    function is on; the 992 screen's "A OFF" toggle shows its inverse
- *  - engine running (HMI CarState: engine speed above 0)
- * Output: the same request as the on-screen A OFF toggle and the
- * steering-wheel key, startStopCtrl().accept(FALSE).
+ * Armed when the ignition comes on. Once the engine runs and start/stop reads
+ * on, it sends "off", up to 4 times. When start/stop still reads off 20 s after
+ * the engine started it's done, so the driver can turn it back on.
  *
- * While armed and the engine runs: if the value reads on, request off. At
- * most MAX_REQUESTS per ignition cycle; a repeat with no "off" reading in
- * between waits RETRY_GAP_MS. Done (disarmed for the rest of the ignition
- * cycle) when the value reads off SETTLE_MS or more after engine start, or
- * when it reads on after staying off through that settling time (the
- * driver's own choice). Also disarms after MAX_REQUESTS, WINDOW_MS after
- * arming, or at ignition off. The window is a backstop; a wall-clock jump
- * (GPS time) restarts it instead of ending it. Every entry point catches
- * Throwable, so a fault here cannot reach the HMI code that calls it. The
- * request is sent with no lock held.
+ * Everything is caught in here so a bug can't take the HMI down.
  */
 final class StartStopDefaultOff {
     private static final String TAG = "[992mod StartStopDefaultOff] ";
@@ -179,7 +167,7 @@ final class StartStopDefaultOff {
         }
     }
 
-    /** Caller holds the lock. Returns the control to send OFF to, or null. */
+    /** Call with the lock held. Returns where to send "off", or null. */
     private Consumer<Boolean> decide() {
         if (!this.armed || this.state == null || this.ctrl == null) {
             return null;
@@ -237,7 +225,7 @@ final class StartStopDefaultOff {
         return this.ctrl;
     }
 
-    /** Called without the lock held, so the DSI call cannot deadlock with our callbacks. */
+    /** Call without the lock, or this could deadlock with our own callbacks. */
     private void fire(Consumer<Boolean> send) {
         if (send != null) {
             send.accept(Boolean.FALSE);
