@@ -2,15 +2,13 @@
 
 Turns auto start/stop off each time you start the engine, so you don't have to press the button. For the 992.1 with PCM 5. Installs from an SD card.
 
-There is a second mod that lets you put start/stop on the programmable steering wheel key. The PCM already has that option but hides it on the 992.
+There is a second mod that lets you put start/stop on the programmable steering wheel key. The PCM software already has that option, but my firmware hides it on the 992. Some other 992s have it as standard.
 
 The engine ECU is not touched. The PCM sends the same "off" request as the A OFF button.
 
 ## Will it work on my car?
 
-I've only done this on my own 2020 car, with firmware `MH2p_ER_POG35_P2656`. The mods won't install on any other version for now, see [Other firmware](#other-firmware). PCM 6 won't work.
-
-My car runs an earlier build. I haven't installed the SD card version below in it yet.
+I've installed this on my own 2020 car, with firmware `MH2p_ER_POG35_P2656`. The mods won't install on any other version for now, see [Other firmware](#other-firmware). PCM 6 won't work.
 
 If your car has the mode switch, try Individual mode first. Some owners [save start/stop off there](https://rennlist.com/forums/992/1407770-engine-auto-start-stop-permanent-turnoff-2.html).
 
@@ -18,7 +16,7 @@ If your car has the mode switch, try Individual mode first. Some owners [save st
 
 This is at your own risk. If it goes wrong you could end up with a black screen, and it may affect your warranty.
 
-1. Unzip `StartStop992-card.zip` to the root of an empty FAT32 SD card. It includes [LawPaul's ModKit](https://github.com/LawPaul/MH2p_SD_ModKit). If you only want one of the mods, delete the other from `Mods`.
+1. Download `StartStop992-card.zip` from [Releases](../../releases) and unzip it to the root of an empty FAT32 SD card. It includes [LawPaul's ModKit](https://github.com/LawPaul/MH2p_SD_ModKit). If you only want one of the mods, delete the other from `Mods`.
 2. Put `failsafe/failsafe.sh` on a second card or USB stick, see below.
 3. Park outside, leave the engine running and run the ModKit update from the card.
 4. Leave the card in. The PCM starts, installs the mods in the background, then restarts once. This takes a few minutes.
@@ -41,7 +39,7 @@ The PCM's screen software is written in Java. Jars in `/mnt/app/eso/hmi/lsd/jars
 There is no Porsche code in this repo. The `.bin` files say which bytes to copy from the classes on your PCM and what to insert, and [Patcher](src/startstop992/Patcher.java) builds the jar from that in the car.
 
 - [StartStopDefaultOff](src/de/audi/app/car/ui/adi/eco/StartStopDefaultOff.java) waits for the engine to start, then sends the "off" request.
-- For the steering wheel key, `StartStopOffJokerKeyAction.isAvailableOnSteeringWheel()` returns false on a 992. The patch makes it return true.
+- For the steering wheel key, `StartStopOffJokerKeyAction.isAvailableOnSteeringWheel()` returns false on a 992 in my firmware. The patch makes it return true.
 
 ## Other firmware
 
